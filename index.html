@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora Especial</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f1f1;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 400px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        background: #007bff;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .resultado {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Calculadora de Precio</h2>
+
+    <label>Precio del producto:</label>
+    <input id="precio" type="number" placeholder="Ingrese el precio" />
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado" class="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let precio = parseFloat(document.getElementById("precio").value);
+
+    if (isNaN(precio)) {
+        document.getElementById("resultado").innerHTML = "Ingrese un valor válido.";
+        return;
+    }
+
+    let paso1 = precio * 1.08; // suma 8%
+    let paso2 = paso1 * 8;     // multiplica por 8
+    let final = paso2 * 1.22;  // suma 22%
+
+    document.getElementById("resultado").innerHTML =
+        "Resultado final: $" + final.toFixed(2);
+}
+</script>
+
+</body>
+</html>
